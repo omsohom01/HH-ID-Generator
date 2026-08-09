@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #070806;
+  color: #f5f2df;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: #c7ff2f; color: #070806; }
+
+.font-display { font-family: "Arial Black", "Space Grotesk", sans-serif; letter-spacing: -.03em; }
+.font-mono { font-family: "JetBrains Mono", "Cascadia Mono", monospace; }
+.bg-grid {
+  background-image: linear-gradient(rgba(199,255,47,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(199,255,47,.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+.panel { @apply rounded-3xl border border-white/10 bg-white/[.045] p-5 backdrop-blur-xl sm:p-7; }
+.button-primary { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl bg-acid px-5 font-bold text-ink transition hover:bg-[#ddff75] active:scale-[.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
+.button-secondary { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.06] px-5 font-bold text-white transition hover:border-white/35 hover:bg-white/10 active:scale-[.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid; }
+input[type="range"] { cursor: pointer; }
