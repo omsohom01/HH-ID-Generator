@@ -10,5 +10,6 @@ export const PfpCanvas = forwardRef<HTMLCanvasElement, { image: HTMLImageElement
     if (!canvas) return;
     void document.fonts.ready.then(() => renderPfp(canvas, image, transform));
   }, [image, transform, ref]);
-  return <canvas ref={ref} className="block aspect-square h-auto w-full bg-ink" aria-label="HH Goa PFP preview" />;
+  return <canvas ref={ref} className="block aspect-square h-auto w-full bg-hh-dark" aria-label="HH Goa PFP preview" />;
 });
+
