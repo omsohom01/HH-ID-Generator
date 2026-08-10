@@ -5,29 +5,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#070806",
-        acid: "#c7ff2f",
-        blaze: "#ff5a1f",
+        "hh-green": "#064828",       // Bright saturated HH green
+        "hh-green-dark": "#02160b",  // Very dark green for contrast
+        "hh-dark": "#02160b",        // Alias for dark background/borders
+        "hh-green-mid": "#0a5d35",   // Medium saturated green
+        "hh-yellow": "#ffe600",      // Strong warm yellow
+        "hh-pink": "#ff2a85",        // Vivid pink accent
+        "hh-cream": "#f6f3e7",       // Warm off-white
       },
       fontFamily: {
-        sans: ["var(--font-space)", "sans-serif"],
-        display: ["var(--font-syne)", "sans-serif"],
+        heading: ["var(--font-heading)", "serif"],
+        display: ["var(--font-heading)", "serif"],
         mono: ["var(--font-mono)", "monospace"],
-      },
-      boxShadow: {
-        acid: "0 0 40px rgba(199,255,47,.16)",
+        sans: ["var(--font-mono)", "sans-serif"],
       },
       animation: {
-        scan: "scan 4s linear infinite",
-        float: "float 7s ease-in-out infinite",
-        pop: "pop .35s cubic-bezier(.2,.8,.2,1)",
+        marquee: "marquee 22s linear infinite",
+        pop: "pop .25s cubic-bezier(.2,.8,.2,1)",
       },
       keyframes: {
-        scan: { "0%": { transform: "translateY(-100%)" }, "100%": { transform: "translateY(900%)" } },
-        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-12px)" } },
-        pop: { "0%": { transform: "scale(.96)", opacity: "0" }, "100%": { transform: "scale(1)", opacity: "1" } },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        pop: {
+          "0%": { transform: "scale(.98)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
       },
     },
   },
   plugins: [],
 } satisfies Config;
+
+

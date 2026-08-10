@@ -10,5 +10,6 @@ export const BuilderCardCanvas = forwardRef<HTMLCanvasElement, { image: HTMLImag
     if (!canvas) return;
     void document.fonts.ready.then(() => renderBuilder(canvas, image, transform, details));
   }, [image, transform, details, ref]);
-  return <canvas ref={ref} className="block aspect-[4/5] h-auto w-full bg-ink" aria-label="HH Goa Builder ID preview" />;
+  return <canvas ref={ref} className="block aspect-[4/5] h-auto w-full bg-hh-dark" aria-label="HH Goa Builder ID preview" />;
 });
+

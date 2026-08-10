@@ -8,22 +8,47 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: #070806;
-  color: #f5f2df;
-  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background-color: #064828;
+  color: #f6f3e7;
+  font-family: var(--font-mono), monospace;
+  overflow-x: hidden;
 }
-button, input { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
-::selection { background: #c7ff2f; color: #070806; }
+::selection { background: #ffe600; color: #02160b; }
 
-.font-display { font-family: "Arial Black", "Space Grotesk", sans-serif; letter-spacing: -.03em; }
-.font-mono { font-family: "JetBrains Mono", "Cascadia Mono", monospace; }
-.bg-grid {
-  background-image: linear-gradient(rgba(199,255,47,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(199,255,47,.035) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: linear-gradient(to bottom, black, transparent 88%);
+.font-heading { font-family: var(--font-heading), serif; }
+.font-mono { font-family: var(--font-mono), monospace; }
+
+/* Editorial Underline Inputs */
+.input-underline {
+  @apply w-full bg-transparent border-b-2 border-hh-dark/40 py-2.5 font-mono text-[16px] text-hh-dark outline-none transition-all duration-200 placeholder:text-hh-dark/40 focus:border-hh-pink focus:ring-0 focus:border-b-[3px];
 }
-.panel { @apply rounded-3xl border border-white/10 bg-white/[.045] p-5 backdrop-blur-xl sm:p-7; }
-.button-primary { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl bg-acid px-5 font-bold text-ink transition hover:bg-[#ddff75] active:scale-[.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
-.button-secondary { @apply flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.06] px-5 font-bold text-white transition hover:border-white/35 hover:bg-white/10 active:scale-[.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid; }
-input[type="range"] { cursor: pointer; }
+
+/* Graphic Oversized Button */
+.btn-graphic {
+  @apply flex min-h-12 w-full items-center justify-center gap-3 bg-hh-yellow px-6 font-mono text-sm font-extrabold uppercase tracking-wider text-hh-green-dark transition-all duration-200 hover:-translate-y-1 hover:bg-hh-cream hover:shadow-xl active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hh-yellow cursor-pointer;
+}
+
+.btn-graphic-secondary {
+  @apply flex min-h-12 w-full items-center justify-center gap-3 border-2 border-hh-cream bg-transparent px-6 font-mono text-sm font-extrabold uppercase tracking-wider text-hh-cream transition-all duration-200 hover:-translate-y-1 hover:bg-hh-cream hover:text-hh-green-dark active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hh-yellow cursor-pointer;
+}
+
+/* Fluid Poster Type */
+.text-hero-giant {
+  font-size: clamp(3.2rem, 9.5vw, 10.5rem);
+  line-height: 0.84;
+}
+
+.text-poster-sub {
+  font-size: clamp(2rem, 5.5vw, 5rem);
+  line-height: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+
