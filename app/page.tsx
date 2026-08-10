@@ -2,11 +2,12 @@
 
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
-import { LockKeyhole, Sparkles, Terminal } from "lucide-react";
+import { ArrowDown, LockKeyhole, Shield, Sparkles, Terminal, Zap } from "lucide-react";
 import { BackgroundEffects } from "@/components/BackgroundEffects";
 import { BuilderCardCanvas } from "@/components/BuilderCardCanvas";
 import { BuilderForm } from "@/components/BuilderForm";
 import { FormatSelector } from "@/components/FormatSelector";
+import { HeroBadgePreview } from "@/components/HeroBadgePreview";
 import { ImageEditor } from "@/components/ImageEditor";
 import { PfpCanvas } from "@/components/PfpCanvas";
 import { PhotoUploader } from "@/components/PhotoUploader";
@@ -133,29 +134,69 @@ export default function Home() {
         </nav>
 
         {/* EDITORIAL POSTER HERO */}
-        <section className="relative flex min-h-[calc(100vh-76px)] flex-col justify-between px-4 py-6 sm:px-6 sm:py-12">
-          <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between">
+        <section className="relative px-4 py-8 sm:px-6 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl space-y-8 sm:space-y-10">
             {/* Asymmetrical Top Metadata */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-hh-cream/80">
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-hh-cream/80">
               <div className="inline-flex items-center gap-2 bg-hh-pink px-2.5 py-1 text-hh-yellow shadow-sm transition-transform hover:scale-105">
                 <span>गोवा</span> · <span className="animate-pulse">● TASK 01 LIVE</span>
               </div>
-              <div className="text-hh-yellow font-extrabold">OPEN TRIAL // IDENTITY GENERATOR</div>
+              <div className="text-hh-yellow font-extrabold flex items-center gap-2">
+                <span>OPEN TRIAL</span> // <span>IDENTITY GENERATOR</span>
+              </div>
             </div>
 
-            {/* Poster Hero Main Block */}
-            <div className="my-auto grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_auto]">
-              <div>
-                <h1 className="font-heading text-hero-giant font-extrabold uppercase tracking-tight text-hh-cream break-words">
-                  FRAME<br />
-                  <span className="text-hh-cream">YOURSELF</span><br />
-                  <span className="text-hh-yellow">IN GOA.</span>
-                </h1>
+            {/* Poster Hero Main Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Main Hero Column */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <h1 className="font-heading text-hero-giant font-extrabold uppercase tracking-tight text-hh-cream break-words">
+                    FRAME<br />
+                    <span className="text-hh-cream">YOURSELF</span><br />
+                    <span className="text-hh-yellow">IN GOA.</span>
+                  </h1>
+                </div>
+
+                <p className="max-w-xl font-mono text-xs sm:text-sm font-bold text-hh-cream/90 leading-relaxed uppercase">
+                  Create your official HH Goa 2026 PFP frame &amp; Builder Identity Pass. Broadcast your signal to the world.
+                </p>
+
+                {/* Trust & Feature Badges */}
+                <div className="flex flex-wrap gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs font-bold uppercase pt-1">
+                  <span className="inline-flex items-center gap-1.5 border border-hh-yellow/40 bg-hh-green-dark/70 px-3 py-1.5 text-hh-yellow rounded-sm">
+                    <Zap size={13} className="text-hh-pink" /> 100% ON-DEVICE
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 border border-hh-yellow/40 bg-hh-green-dark/70 px-3 py-1.5 text-hh-yellow rounded-sm">
+                    <Shield size={13} className="text-hh-pink" /> INSTANT &amp; PRIVATE
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 border border-hh-yellow/40 bg-hh-green-dark/70 px-3 py-1.5 text-hh-cream rounded-sm">
+                    OCT 28—31, 2026
+                  </span>
+                </div>
+
+                {/* Primary Hero CTA Action Button */}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      document.querySelector('#studio')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="btn-graphic shadow-2xl group w-full sm:w-auto max-w-sm border-2 border-hh-dark"
+                  >
+                    <span>CREATE YOUR PASS NOW</span>
+                    <ArrowDown size={18} className="transition-transform group-hover:translate-y-1" />
+                  </button>
+                </div>
               </div>
 
-              {/* Asymmetric Floating Graphic Annotation */}
-              <div className="max-w-xs space-y-4">
-                <div className="border-2 border-hh-dark bg-hh-yellow p-4 sm:p-5 text-hh-green-dark shadow-xl transition-transform hover:-translate-y-1">
+              {/* Right Hero Column: Interactive Teaser Badge Card & Manifesto */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Sample Builder Identity Badge Teaser */}
+                <HeroBadgePreview />
+
+                {/* Asymmetric Manifesto Card */}
+                <div className="border-2 border-hh-dark bg-hh-yellow p-4 sm:p-5 text-hh-green-dark shadow-xl transition-transform hover:-translate-y-1 max-w-sm sm:max-w-md mx-auto">
                   <span className="block font-mono text-xs font-extrabold uppercase tracking-widest text-hh-pink">
                     MANIFESTO
                   </span>
@@ -166,17 +207,6 @@ export default function Home() {
                     Upload your photo. Build your official identity pass. Broadcast your signal to the world for HH Goa 2026.
                   </p>
                 </div>
-
-                <div className="hidden border-2 border-hh-cream/30 bg-hh-green-dark/80 p-4 font-mono text-xs font-bold uppercase text-hh-cream sm:block">
-                  <div className="flex items-center justify-between text-hh-yellow">
-                    <span>DATES</span>
-                    <span>28—31 OCT 2026</span>
-                  </div>
-                  <div className="mt-1 flex items-center justify-between text-hh-cream/70">
-                    <span>LOCATION</span>
-                    <span>GOA, INDIA</span>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -185,7 +215,7 @@ export default function Home() {
               <span className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-hh-yellow animate-ping" /> BUILD → SHIP → FRAME
               </span>
-              <span className="text-hh-cream/60 hidden sm:inline">HACKER HOUSE GOA 2026</span>
+              <span className="text-hh-cream/70 font-black">HACKER HOUSE GOA 2026</span>
             </div>
           </div>
         </section>
